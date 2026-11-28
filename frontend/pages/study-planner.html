@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Planner | SmartStudy</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            background: #f4f5fb;
+            color: #20243a;
+        }
+        .container { max-width: 950px; margin: auto; }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+        a { color: #635bdb; text-decoration: none; }
+        .panel {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 14px #18204a12;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        input, select, textarea, button {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d9dbea;
+            border-radius: 8px;
+            font: inherit;
+        }
+        textarea { min-height: 75px; resize: vertical; }
+        .full { grid-column: 1 / -1; }
+        button {
+            border: 0;
+            background: #635bdb;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover { opacity: .9; }
+        .task {
+            border: 1px solid #e5e6ef;
+            padding: 16px;
+            border-radius: 10px;
+            margin-top: 12px;
+        }
+        .task h3 { margin: 0 0 8px; }
+        .task p { margin: 6px 0; color: #60647a; }
+        .actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .actions button { width: auto; }
+        .delete { background: #d94343; }
+        .complete { background: #21865a; }
+        .done h3 { text-decoration: line-through; color: #888; }
+        #message { margin-top: 12px; }
+        @media (max-width: 600px) {
+            body { padding: 14px; }
+            .form-grid { grid-template-columns: 1fr; }
+            .full { grid-column: auto; }
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <header>
+            <div>
+                <h1>My Study Planner</h1>
+                <p>Organize your study tasks and track your progress.</p>
+            </div>
+            <a href="/dashboard.html">← Back to Dashboard</a>
+        </header>
+
+        <section class="panel">
+            <h2>Add a Study Task</h2>
+
+            <form id="taskForm">
+                <div class="form-grid">
+                    <input id="title" placeholder="Task title" required>
+                    <input id="subject" placeholder="Subject" required>
+
+                    <input id="dueDate" type="date" required>
+
+                    <select id="priority">
+                        <option value="Low">Low priority</option>
+                        <option value="Medium" selected>Medium priority</option>
+                        <option value="High">High priority</option>
+                    </select>
+
+                    <textarea
+                        id="description"
+                        class="full"
+                        placeholder="Task description (optional)"
+                    ></textarea>
+
+                    <button class="full" type="submit">Add Task</button>
+                </div>
+            </form>
+
+            <p id="message" role="status"></p>
+        </section>
+
+        <section class="panel">
+            <h2>My Tasks</h2>
+            <div id="taskList">Loading tasks...</div>
+        </section>
+    </main>
+
+    <script src="/js/planner.js"></script>
+</body>
+</html>

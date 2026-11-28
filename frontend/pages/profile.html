@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - SmartStudy</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <a href="/dashboard.html" class="logo">SmartStudy</a>
+
+        <nav>
+            <a href="/dashboard.html">Dashboard</a>
+            <a href="/pages/ai-assistant.html">AI Assistant</a>
+            <a href="/pages/study-planner.html">Study Planner</a>
+            <a href="/pages/notes.html">My Notes</a>
+            <a href="/pages/quizzes.html">Quizzes</a>
+            <a href="/pages/progress.html">My Progress</a>
+            <a class="active" href="/pages/profile.html">My Profile</a>
+            <a href="#" onclick="logout(); return false;">Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>My Profile</h1>
+                <p>View your SmartStudy account information.</p>
+            </div>
+        </header>
+
+        <section class="card">
+
+            <h2>Student Information</h2>
+            <br>
+
+            <p><strong>Full Name:</strong>
+                <span id="profileName">Loading...</span>
+            </p>
+
+            <p><strong>Email:</strong>
+                <span id="profileEmail">Loading...</span>
+            </p>
+
+            <p><strong>Account Created:</strong>
+                <span id="profileDate">Loading...</span>
+            </p>
+
+            <br>
+
+            <button class="btn" onclick="logout()">
+                Logout
+            </button>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="/js/app.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    try {
+        const data = await apiRequest("/auth/me");
+        const user = data.user;
+
+        document.getElementById("profileName").textContent =
+            user.name;
+
+        document.getElementById("profileEmail").textContent =
+            user.email;
+
+        document.getElementById("profileDate").textContent =
+            user.createdAt
+                ? new Date(user.createdAt).toLocaleDateString()
+                : "Not available";
+
+    } catch (error) {
+        document.getElementById("profileName").textContent =
+            error.message;
+    }
+});
+</script>
+
+</body>
+</html>

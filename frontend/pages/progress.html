@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Progress - SmartStudy</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <a href="/dashboard.html" class="logo">SmartStudy</a>
+
+        <nav>
+            <a href="/dashboard.html">Dashboard</a>
+            <a href="/pages/ai-assistant.html">AI Assistant</a>
+            <a href="/pages/study-planner.html">Study Planner</a>
+            <a href="/pages/notes.html">My Notes</a>
+            <a href="/pages/quizzes.html">Quizzes</a>
+            <a class="active" href="/pages/progress.html">My Progress</a>
+            <a href="/pages/profile.html">My Profile</a>
+            <a href="#" onclick="logout(); return false;">Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>My Learning Progress</h1>
+                <p>Track your study task completion.</p>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <p>Total Tasks</p>
+                <h2 id="progressTotal">0</h2>
+            </article>
+
+            <article class="stat-card">
+                <p>Completed Tasks</p>
+                <h2 id="progressCompleted">0</h2>
+            </article>
+
+            <article class="stat-card">
+                <p>Remaining Tasks</p>
+                <h2 id="progressRemaining">0</h2>
+            </article>
+
+        </section>
+
+        <section class="card">
+
+            <h2>Overall Progress</h2>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+
+            <h3 id="progressPercentage">0%</h3>
+
+            <p id="progressDetails">
+                Loading your progress...
+            </p>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="/js/app.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    try {
+        const tasks = await apiRequest("/planner");
+
+        const completed = tasks.filter(
+            task => task.completed
+        ).length;
+
+        const remaining = tasks.length - completed;
+
+        const percentage = tasks.length
+            ? Math.round((completed / tasks.length) * 100)
+            : 0;
+
+        document.getElementById("progressTotal").textContent =
+            tasks.length;
+
+        document.getElementById("progressCompleted").textContent =
+            completed;
+
+        document.getElementById("progressRemaining").textContent =
+            remaining;
+
+        document.getElementById("progressPercentage").textContent =
+            percentage + "%";
+
+        document.getElementById("progressBar").style.width =
+            percentage + "%";
+
+        document.getElementById("progressDetails").textContent =
+            `You have completed ${completed} out of ${tasks.length} study tasks.`;
+
+    } catch (error) {
+        document.getElementById("progressDetails").textContent =
+            error.message;
+    }
+});
+</script>
+
+</body>
+</html>

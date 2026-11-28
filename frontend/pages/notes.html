@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Notes | SmartStudy</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f5fb;
+            color: #222;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #4935a8;
+            margin-bottom: 8px;
+        }
+
+        .back {
+            color: #4935a8;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .note-form, .note-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0000000d;
+        }
+
+        .note-form {
+            margin-bottom: 30px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        button {
+            border: none;
+            padding: 11px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            background: #4935a8;
+            color: white;
+            margin: 5px 5px 0 0;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .delete {
+            background: #dc3545;
+        }
+
+        .edit {
+            background: #16845b;
+        }
+
+        #message {
+            margin-top: 10px;
+            color: #4935a8;
+        }
+
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .note-card h3 {
+            color: #4935a8;
+            margin-bottom: 8px;
+        }
+
+        .note-card p {
+            margin: 10px 0;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .subject {
+            color: #777;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+
+        <header>
+            <div>
+                <h1>My Study Notes</h1>
+                <p>Create, organize and manage your study notes.</p>
+            </div>
+
+            <a class="back" href="/dashboard.html">← Dashboard</a>
+        </header>
+
+        <section class="note-form">
+            <h2 id="formHeading">Create New Note</h2>
+
+            <form id="noteForm">
+                <input
+                    type="text"
+                    id="title"
+                    placeholder="Note title"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="subject"
+                    placeholder="Subject name"
+                    required
+                >
+
+                <textarea
+                    id="content"
+                    placeholder="Write your study notes here..."
+                    required
+                ></textarea>
+
+                <button type="submit" id="saveButton">
+                    Save Note
+                </button>
+
+                <button type="button" id="cancelEdit" hidden>
+                    Cancel Edit
+                </button>
+
+                <p id="message"></p>
+            </form>
+        </section>
+
+        <section>
+            <h2>My Saved Notes</h2>
+            <br>
+
+            <div id="notesList" class="notes-grid">
+                Loading notes...
+            </div>
+        </section>
+
+    </main>
+
+    <script src="/js/notes.js"></script>
+</body>
+</html>

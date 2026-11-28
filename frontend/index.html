@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartStudy | AI Learning Platform</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <span>SmartStudy</span>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav class="navigation">
+            <a href="#" class="nav-link active">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#planner" class="nav-link">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>Study Planner</span>
+            </a>
+
+            <a href="#assistant" class="nav-link">
+                <i class="fa-solid fa-robot"></i>
+                <span>AI Assistant</span>
+            </a>
+
+            <a href="#notes" class="nav-link">
+                <i class="fa-solid fa-book-open"></i>
+                <span>My Notes</span>
+            </a>
+
+            <a href="#quizzes" class="nav-link">
+                <i class="fa-solid fa-clipboard-question"></i>
+                <span>Quizzes</span>
+            </a>
+
+            <a href="#progress" class="nav-link">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>My Progress</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#settings" class="nav-link">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+
+            <div class="profile">
+                <div class="avatar">M</div>
+                <div>
+                    <strong>Student</strong>
+                    <small>Free Account</small>
+                </div>
+                <i class="fa-solid fa-ellipsis"></i>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" placeholder="Search your learning materials...">
+            </div>
+
+            <div class="top-actions">
+                <button class="icon-button" aria-label="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+                <div class="avatar">M</div>
+            </div>
+
+        </header>
+
+        <section class="content">
+
+            <!-- Welcome -->
+            <div class="welcome">
+                <div>
+                    <p class="date" id="todayDate"></p>
+                    <h1>Welcome back, Student! 👋</h1>
+                    <p>Ready to continue your learning journey?</p>
+                </div>
+
+                <button class="primary-button" id="planButton">
+                    <i class="fa-solid fa-plus"></i>
+                    Create Study Plan
+                </button>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <p>Study Time</p>
+                    <h2>12.5 hrs</h2>
+                    <small>This week</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+                    <p>Completed Lessons</p>
+                    <h2>24</h2>
+                    <small>Learning activities</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <p>Average Score</p>
+                    <h2>85%</h2>
+                    <small>Quiz performance</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-fire"></i>
+                    </div>
+                    <p>Study Streak</p>
+                    <h2>7 Days</h2>
+                    <small>Keep learning!</small>
+                </div>
+
+            </div>
+
+            <!-- Main Grid -->
+            <div class="dashboard-grid">
+
+                <section class="panel tasks-panel" id="planner">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Today's Study Plan</h2>
+                            <p>Your learning activities</p>
+                        </div>
+
+                        <button class="text-button" id="addTaskButton">
+                            + Add Task
+                        </button>
+                    </div>
+
+                    <div id="taskList">
+
+                        <div class="task">
+                            <input type="checkbox">
+                            <div>
+                                <strong>Read Database Systems</strong>
+                                <small>Computer Science · 9:00 AM</small>
+                            </div>
+                            <span class="task-tag purple-tag">Study</span>
+                        </div>
+
+                        <div class="task">
+                            <input type="checkbox">
+                            <div>
+                                <strong>Practice JavaScript</strong>
+                                <small>Programming · 11:00 AM</small>
+                            </div>
+                            <span class="task-tag blue-tag">Practice</span>
+                        </div>
+
+                        <div class="task">
+                            <input type="checkbox">
+                            <div>
+                                <strong>Complete Statistics Quiz</strong>
+                                <small>Statistics · 2:00 PM</small>
+                            </div>
+                            <span class="task-tag green-tag">Quiz</span>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <section class="panel progress-panel" id="progress">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Learning Progress</h2>
+                            <p>Your weekly performance</p>
+                        </div>
+                    </div>
+
+                    <div class="progress-circle">
+                        <div>
+                            <strong>75%</strong>
+                            <small>Completed</small>
+                        </div>
+                    </div>
+
+                    <p class="progress-message">
+                        Great progress! Keep working toward your learning goals.
+                    </p>
+
+                </section>
+
+            </div>
+
+            <!-- Quick Access -->
+            <section class="quick-section">
+
+                <h2>Explore SmartStudy</h2>
+                <p>Choose a learning tool to get started.</p>
+
+                <div class="quick-grid">
+
+                    <a href="#assistant" class="quick-card">
+                        <div class="quick-icon purple">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <h3>AI Assistant</h3>
+                        <p>Ask questions and understand lessons.</p>
+                    </a>
+
+                    <a href="#notes" class="quick-card">
+                        <div class="quick-icon blue">
+                            <i class="fa-solid fa-file-lines"></i>
+                        </div>
+                        <h3>My Notes</h3>
+                        <p>Organize your learning materials.</p>
+                    </a>
+
+                    <a href="#quizzes" class="quick-card">
+                        <div class="quick-icon green">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <h3>Take Quiz</h3>
+                        <p>Test your knowledge.</p>
+                    </a>
+
+                    <a href="#planner" class="quick-card">
+                        <div class="quick-icon orange">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                        <h3>Study Planner</h3>
+                        <p>Organize your daily activities.</p>
+                    </a>
+
+                </div>
+
+            </section>
+
+            <footer>
+                <p>© 2026 SmartStudy. Learn smarter, every day.</p>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- Task Modal -->
+<div class="modal" id="taskModal">
+    <div class="modal-content">
+        <div class="modal-heading">
+            <h2>Create Study Task</h2>
+            <button id="closeModal" aria-label="Close">&times;</button>
+        </div>
+
+        <form id="taskForm">
+            <label for="taskName">Task name</label>
+            <input id="taskName" type="text" placeholder="Enter study activity" required>
+
+            <label for="taskSubject">Subject</label>
+            <input id="taskSubject" type="text" placeholder="Enter subject" required>
+
+            <label for="taskTime">Study time</label>
+            <input id="taskTime" type="time" required>
+
+            <button type="submit" class="primary-button full-button">
+                Save Task
+            </button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
