@@ -1,40 +1,36 @@
-
 const { askAI } = require("../services/aiService");
 
-// Chat with AI
+// POST /api/ai/chat
 const chatWithAI = async (req, res) => {
     try {
         const { message } = req.body;
 
-        if (typeof message !== "string" || !message.trim()) {
+        if (!message || !message.trim()) {
             return res.status(400).json({
-                success: false,
                 message: "Please enter a message."
             });
         }
 
-        if (message.length > 4000) {
-            return res.status(400).json({
-                success: false,
-                message: "Message is too long."
-            });
-        }
+        const reply = await askAI(message.trim());
 
-        const reply = await askAI(message);
-
-        res.status(200).json({
+        return res.status(200).json({
             success: true,
             reply
         });
 
-    } catch (error) {
-        console.error("AI Chat Error:", error.message);
+    } 
+    catch (error) {
+    console.error("AI ERROR MESSAGE:", error.message);
+    console.error("AI ERROR STATUS:", error.status);
+    console.error("AI ERROR CODE:", error.code);
 
-        res.status(500).json({
-            success: false,
-            message: "Unable to get an AI response."
-        });
-    }
+    return res.status(500).json({
+        success: false,
+        message: "AI assistant could not process your request."
+    });
+}
 };
 
-module.exports = { chatWithAI };
+module.exports = {
+    chatWithAI
+};

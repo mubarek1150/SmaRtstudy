@@ -1,6 +1,6 @@
 
 const API_URL = "/api/planner";
-const token = localStorage.getItem("token");
+const token = localStorage.getItem("smartstudy_token");
 
 const taskForm = document.getElementById("taskForm");
 const taskList = document.getElementById("taskList");

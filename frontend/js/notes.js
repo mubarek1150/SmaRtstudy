@@ -1,7 +1,7 @@
 
 const API_URL = "/api/notes";
 
-const token = localStorage.getItem("token");
+ const token = localStorage.getItem("smartstudy_token");
 
 const noteForm = document.getElementById("noteForm");
 const notesList = document.getElementById("notesList");
@@ -27,11 +27,13 @@ async function apiRequest(url, options = {}) {
 
     const data = await response.json();
 
-    if (response.status === 401) {
-        localStorage.removeItem("token");
-        window.location.href = "/login.html";
-        throw new Error("Please log in again.");
-    }
+   if (response.status === 401) {
+    localStorage.removeItem("smartstudy_token");
+    localStorage.removeItem("smartstudy_user");
+
+    window.location.href = "/login.html";
+    throw new Error("Please log in again.");
+}
 
     if (!response.ok) {
         throw new Error(data.message || "Something went wrong.");
