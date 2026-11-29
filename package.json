@@ -8,6 +8,8 @@
     "dev": "nodemon backend/server.js"
   },
   "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/core": "^8.6.3",
     "bcryptjs": "^3.0.2",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
@@ -17,7 +19,7 @@
     "openai": "^5.20.0"
   },
   "devDependencies": {
+    "@capacitor/cli": "^8.6.3",
     "nodemon": "^3.1.10"
   }
 }
- 
